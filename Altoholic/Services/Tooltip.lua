@@ -134,7 +134,11 @@ local function GetCharacterItemCount(character, searchedID)
 	itemCounts[3] = DataStore:GetVoidStorageItemCount(character, searchedID) or 0
 	itemCounts[4] = DataStore:GetReagentBankItemCount(character, searchedID) or 0
 	itemCounts[5] = DataStore:GetAuctionHouseItemCount(character, searchedID) or 0
-	itemCounts[6] = DataStore:GetInventoryItemCount(character, searchedID) or 0
+	if options["ShowInventoryItemCount"] then
+		itemCounts[6] = DataStore:GetInventoryItemCount(character, searchedID) or 0
+	else
+		itemCounts[6] = 0
+	end
 	itemCounts[7] = DataStore:GetMailItemCount(character, searchedID) or 0
 	
 	local charCount = 0
